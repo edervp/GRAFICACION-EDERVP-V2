@@ -1,140 +1,219 @@
 /* =========================================================================
-   ✨ MAGIA ESTÉTICA: FONDO GENERAL ✨
-   Aquí se establece el degradado oscuro (linear-gradient) y el tipo de letra 
-   (font-family) para todo el cuerpo de la página, dando un aspecto moderno.
+   ✨ PREMIUM ESTÉTICA: FONDO Y TIPOGRAFÍA ✨
    ========================================================================= */
 body {
-    background: linear-gradient(135deg, #0f172a 0%, #1e1e2f 100%);
+    background: #0f172a;
     color: #e2e8f0;
     font-family: 'Inter', sans-serif;
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.font-outfit {
+    font-family: 'Outfit', sans-serif;
 }
 
 /* =========================================================================
-   ✨ MAGIA ESTÉTICA: EFECTO CRISTAL (GLASSMORPHISM) ✨
-   La propiedad 'backdrop-filter: blur(12px)' es la responsable de hacer 
-   que el fondo se vea borroso como un cristal esmerilado detrás de la barra.
+   ✨ MAGIA ESTÉTICA: ANIMATED ORBS ✨
    ========================================================================= */
-.navbar {
-    background: rgba(15, 23, 42, 0.7) !important;
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+.bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+    opacity: 0.5;
+    animation: float 20s infinite alternate ease-in-out;
 }
 
-.navbar-brand {
-    font-weight: 700;
-    letter-spacing: 1px;
-    color: #38bdf8 !important;
-    text-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+.orb-1 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(56,189,248,0.8) 0%, rgba(14,165,233,0) 70%);
+    top: -100px;
+    left: -100px;
+}
+
+.orb-2 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(139,92,246,0.6) 0%, rgba(99,102,241,0) 70%);
+    bottom: -200px;
+    right: -100px;
+    animation-delay: -10s;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(100px, 50px) scale(1.2); }
 }
 
 /* =========================================================================
-   ✨ MAGIA ESTÉTICA: TARJETA TRASLÚCIDA ✨
-   Igual que arriba, usamos colores semitransparentes (rgba) y 'blur' 
-   para que la tarjeta principal no sea completamente sólida.
+   ✨ PREMIUM NAV ✨
    ========================================================================= */
-.card {
-    background: rgba(30, 30, 47, 0.6) !important;
+.premium-nav {
+    background: rgba(15, 23, 42, 0.6) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.3s ease;
+}
+
+.brand-gradient {
+    background: linear-gradient(to right, #38bdf8, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-family: 'Outfit', sans-serif;
+}
+
+.glass-dropdown {
+    background: rgba(30, 41, 59, 0.8) !important;
     backdrop-filter: blur(16px);
     border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    border-radius: 16px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-    margin: 2rem auto;
-    max-width: 800px;
-    overflow: hidden;
+    border-radius: 12px;
+}
+
+.glass-dropdown .dropdown-item {
+    color: #e2e8f0;
+    transition: all 0.2s;
+    border-radius: 6px;
+    margin: 4px 8px;
+    width: auto;
+}
+
+.glass-dropdown .dropdown-item:hover {
+    background: rgba(56, 189, 248, 0.15);
+    color: #fff;
+    transform: translateX(5px);
+}
+
+/* =========================================================================
+   ✨ TARJETA PRINCIPAL (PREMIUM GLASS CARD) ✨
+   ========================================================================= */
+.main-content {
+    margin-top: 100px; /* offset for fixed navbar */
+}
+
+.premium-card {
+    background: rgba(30, 41, 59, 0.4) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
     color: #e2e8f0;
 }
 
-.card-header {
-    background: rgba(255, 255, 255, 0.05);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: #cbd5e1;
+.title-glow {
+    font-family: 'Outfit', sans-serif;
+    color: #fff;
+    text-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
 }
 
 /* =========================================================================
-   ✨ MAGIA ESTÉTICA: BRILLO DE NEÓN EN EL CANVAS ✨
-   'box-shadow' se usa aquí para crear un resplandor azul alrededor del 
-   área donde se dibuja. El borde azul brillante (border: 2px solid) le
-   da el toque futurista.
+   ✨ CANVAS ESTÉTICO ✨
    ========================================================================= */
+.canvas-wrapper {
+    position: relative;
+    display: inline-block;
+    border-radius: 12px;
+}
+
+.canvas-glow {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(45deg, #38bdf8, #818cf8, #c084fc);
+    filter: blur(15px);
+    z-index: -1;
+    opacity: 0.6;
+    border-radius: 16px;
+    transition: opacity 0.3s ease;
+}
+
+.canvas-wrapper:hover .canvas-glow {
+    opacity: 1;
+    animation: pulseGlow 2s infinite alternate;
+}
+
+@keyframes pulseGlow {
+    0% { filter: blur(15px); }
+    100% { filter: blur(25px); }
+}
+
 canvas {
-    background: #000000;
-    border: 2px solid #38bdf8;
-    border-radius: 8px;
-    box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
-    margin-top: 20px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-/* Al pasar el ratón (hover) sobre el canvas, el resplandor se hace más grande */
-canvas:hover {
-    box-shadow: 0 0 30px rgba(56, 189, 248, 0.6);
+    background: #000;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    position: relative;
+    z-index: 1;
+    max-width: 100%;
+    height: auto;
 }
 
 /* =========================================================================
-   ✨ MAGIA ESTÉTICA: INPUTS Y BOTONES ADAPTADOS AL MODO OSCURO ✨
-   Se cambian los bordes y los colores de fondo a negro transparente 
-   para que combinen con la temática oscura sin romper la visibilidad.
+   ✨ INPUTS Y BOTONES ✨
    ========================================================================= */
-.input-group-text {
-    background: rgba(56, 189, 248, 0.2);
-    color: #38bdf8;
-    border: 1px solid rgba(56, 189, 248, 0.4);
-}
-
-.form-control {
-    background: rgba(0, 0, 0, 0.3) !important;
+.custom-input-group {
+    background: rgba(15, 23, 42, 0.6);
+    border-radius: 50px;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #fff !important;
+    padding: 4px;
+    max-width: 600px;
 }
 
-.form-control:focus {
-    box-shadow: 0 0 0 0.25rem rgba(56, 189, 248, 0.25);
-    border-color: #38bdf8;
+.custom-input-group .form-control {
+    color: #fff;
+    font-size: 1.1rem;
 }
 
-/* Botón "Graficar" estilo azul brillante moderno */
-.btn-primary {
-    background: #0ea5e9;
+.custom-input-group .form-control:focus {
+    box-shadow: none;
+}
+
+.gradient-btn {
+    background: linear-gradient(135deg, #0ea5e9, #6366f1);
     border: none;
     box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
     transition: all 0.3s ease;
 }
 
-.btn-primary:hover {
-    background: #0284c7;
+.gradient-btn:hover {
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    box-shadow: 0 8px 25px rgba(14, 165, 233, 0.6);
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(14, 165, 233, 0.6);
 }
 
-.btn-outline-secondary {
-    color: #cbd5e1;
-    border-color: rgba(255, 255, 255, 0.2);
+.hover-lift {
     transition: all 0.3s ease;
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.05);
 }
 
-.btn-outline-secondary:hover {
-    background: rgba(255, 255, 255, 0.1);
+.hover-lift:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.15);
     color: #fff;
     border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
 }
 
-/* Footer Oscuro */
-#footer {
+/* =========================================================================
+   ✨ FOOTER ✨
+   ========================================================================= */
+.glass-footer {
     background: rgba(15, 23, 42, 0.8);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    margin-top: auto;
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-#footer a {
+.footer-link {
     color: #94a3b8;
-    text-decoration: none;
     transition: color 0.3s;
 }
 
-#footer a:hover {
+.footer-link:hover {
     color: #38bdf8;
 }
